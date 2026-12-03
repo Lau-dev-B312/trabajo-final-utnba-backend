@@ -176,4 +176,5 @@ npm test        # tests unitarios/smoke con node --test
 
 El proyecto incluye `vercel.json` configurado para desplegar `src/main.js` con `@vercel/node`. Al desplegar, configurar todas las variables del `.env` en las Environment Variables del proyecto en Vercel (actualizando `URL_BACKEND` y `URL_FRONTEND` con las URLs públicas).
 #   t r a b a j o - f i n a l - u t n b a - b a c k e n d  
+ #   t r a b a j o - f i n a l - u t n b a - b a c k e n d  
  
