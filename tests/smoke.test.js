@@ -45,7 +45,6 @@ test('Express app and OpenAPI spec include all Metales Reciclaje routes', () => 
         '/api/auth/me',
         '/api/materials',
         '/api/materials/{material_id}',
-        '/api/materials/seed-defaults',
         '/api/categories',
         '/api/categories/{category_id}'
     ]) {

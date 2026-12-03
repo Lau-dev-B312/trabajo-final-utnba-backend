@@ -6,9 +6,13 @@ import {
     getMaterialById,
     createMaterial,
     updateMaterial,
-    deleteMaterial,
-    seedDefaultCatalog
+    deleteMaterial
 } from '../controllers/material.controller.js';
+import {
+    getMaterialInquiries,
+    createMaterialInquiry,
+    replyMaterialInquiry
+} from '../controllers/inquiry.controller.js';
 import {
     MATERIAL_CURRENCIES,
     MATERIAL_OPERATIONS,
@@ -60,7 +64,7 @@ const materialBodySchema = {
     imagen_url: {
         required: false,
         type: 'string',
-        maxLength: 500
+        maxLength: 350000
     },
     categoria_id: {
         required: false,
@@ -127,20 +131,6 @@ material_router.get('/', optionalAuthMiddleware, getMaterials);
  *         $ref: '#/components/responses/NotFound404'
  */
 material_router.get('/:material_id', validateObjectIdParam('material_id'), getMaterialById);
-
-/**
- * @openapi
- * /api/materials/seed-defaults:
- *   post:
- *     summary: Carga las 4 categorias y 12 materiales base de Metales Reciclaje para el usuario autenticado
- *     tags: [Materials]
- *     security:
- *       - bearerAuth: []
- *     responses:
- *       201:
- *         description: Catalogo base creado
- */
-material_router.post('/seed-defaults', authMiddleware, seedDefaultCatalog);
 
 /**
  * @openapi
@@ -211,6 +201,55 @@ material_router.put(
  *         description: Material eliminado
  */
 material_router.delete('/:material_id', authMiddleware, validateObjectIdParam('material_id'), deleteMaterial);
+
+const inquiryBodySchema = {
+    mensaje: {
+        required: true,
+        type: 'string',
+        minLength: 4,
+        maxLength: 500,
+        requiredMessage: 'El mensaje de consulta es requerido'
+    },
+    contacto: {
+        required: false,
+        type: 'string',
+        maxLength: 120
+    }
+};
+
+const inquiryReplySchema = {
+    respuesta_vendedor: {
+        required: true,
+        type: 'string',
+        minLength: 2,
+        maxLength: 500,
+        requiredMessage: 'La respuesta es requerida'
+    }
+};
+
+material_router.get(
+    '/:material_id/inquiries',
+    authMiddleware,
+    validateObjectIdParam('material_id'),
+    getMaterialInquiries
+);
+
+material_router.post(
+    '/:material_id/inquiries',
+    authMiddleware,
+    validateObjectIdParam('material_id'),
+    validateBody(inquiryBodySchema),
+    createMaterialInquiry
+);
+
+material_router.put(
+    '/:material_id/inquiries/:inquiry_id/reply',
+    authMiddleware,
+    validateObjectIdParam('material_id'),
+    validateObjectIdParam('inquiry_id'),
+    validateBody(inquiryReplySchema),
+    replyMaterialInquiry
+);
 
 export default material_router;
 

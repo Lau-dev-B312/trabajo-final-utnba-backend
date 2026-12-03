@@ -126,14 +126,3 @@ export async function deleteMaterial(request, response) {
     });
 }
 
-export async function seedDefaultCatalog(request, response) {
-    const result = await material_services.seedDefaultCatalogForUser(request.user.id);
-
-    return response.status(201).send({
-        ok: true,
-        status: 201,
-        message: `Catalogo base procesado: ${result.createdCategories} categoria(s) y ${result.createdMaterials} material(es) agregados`,
-        data: result
-    });
-}
-

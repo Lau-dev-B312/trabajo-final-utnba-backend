@@ -47,7 +47,7 @@ const materialSchema = new mongoose.Schema(
             type: String,
             default: '',
             trim: true,
-            maxlength: 500
+            maxlength: 350000
         },
         fk_id_categoria: {
             type: mongoose.Schema.Types.ObjectId,
