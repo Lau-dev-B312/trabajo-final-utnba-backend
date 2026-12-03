@@ -1,0 +1,29 @@
+{
+  "name": "metales-reciclaje-backend",
+  "version": "1.0.0",
+  "main": "./src/main.js",
+  "scripts": {
+    "start": "node ./src/main.js",
+    "dev": "node --watch ./src/main.js",
+    "test": "node --test ./tests/smoke.test.js",
+    "descifrar-log:db": "node ./scripts/descifrar-log-db.js"
+  },
+  "keywords": ["express", "mongodb", "jwt", "metales", "utn"],
+  "author": "UTN Full-Stack",
+  "license": "ISC",
+  "type": "module",
+  "description": "Backend REST API para Metales Reciclaje con autenticacion JWT, verificacion por email y arquitectura en capas",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.1",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.1.0",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^14.0.2"
+  }
+}
